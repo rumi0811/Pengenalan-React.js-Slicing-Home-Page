@@ -1,30 +1,54 @@
+"use client";
+import { useState } from "react";
 import CardWithHeader from "../ui/card-with-header";
+import { CustomerInfo } from "@/app/hooks/use-cart-store";
 
-const OrderInformation = () => {
+
+type TOrderInformation ={
+  formData: CustomerInfo;
+  setFormData: React.Dispatch<React.SetStateAction<CustomerInfo>>
+}
+
+const OrderInformation = ({formData, setFormData}: TOrderInformation) => {
+
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({...formData, [e.target.name]: e.target.value})
+  }
+
   return (
     <CardWithHeader title="Order Information">
       <div className="p-5">
         <div className="input-group">
-          <label htmlFor="full_name">Full Name</label>
+          <label htmlFor="customerName">Full Name</label>
           <input
             type="text"
             placeholder="Type youre full name"
-            id="full_name"
+            id="customerName"
+            name="customerName"
+            value={formData.customerName}
+            onChange={handleInputChange}
           />
         </div>
         <div className="input-group">
-          <label htmlFor="wa_number">Whatsapp Number</label>
+          <label htmlFor="customerContact">Whatsapp Number</label>
           <input
-            type="text"
+            type="number"
             placeholder="Type youre Whatsapp number"
-            id="wa_number"
+            id="customerContact"
+            name="customerContact"
+            value={formData.customerContact}
+            onChange={handleInputChange}
           />
         </div>
         <div className="input-group">
-          <label htmlFor="full_name">Shipping Address</label>
+          <label htmlFor="customerAddress">Shipping Address</label>
           <textarea
             placeholder="Type youre shipping adress"
-            id="shipping_address"
+            id="customerAddress"
+            name="customerAddress"
+            value={formData.customerAddress}
+            onChange={handleInputChange}
             rows={7}
           />
         </div>
